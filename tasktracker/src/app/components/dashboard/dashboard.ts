@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common'; // Добавил для работы стилей и фильтров
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard',
@@ -47,39 +47,37 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-    // Создаем объект задачи с ID проекта
     const taskData = { 
       title: this.newTaskTitle, 
       description: this.newTaskDesc,
       status: 'todo',
-      project: 1 // <--- Тот самый ID проекта из админки Django
+      project: 1
     };
 
     this.api.createTask(taskData).subscribe({
       next: () => {
-        this.loadTasks(); // Обновляем список
-        this.newTaskTitle = ''; // Очищаем заголовок
-        this.newTaskDesc = '';  // Очищаем описание
+        this.loadTasks();
+        this.newTaskTitle = '';
+        this.newTaskDesc = '';
       },
       error: (err) => {
-        console.error('Ошибка 400? Проверь вкладку Network в F12:', err.error);
+        console.error('Error 400? Check the Network tab in F12:', err.error);
       }
     });
   }
 
   deleteTask(id: number) {
-    if (confirm('Удалить эту задачу?')) {
+    if (confirm('Should I delete this task?')) {
       this.api.deleteTask(id).subscribe(() => this.loadTasks());
     }
   }
 
   updateTaskStatus(task: any) {
     const newStatus = task.status === 'done' ? 'todo' : 'done';
-    // Отправляем ID проекта обратно, чтобы Django не ругался при обновлении
     const updatedData = { 
       ...task, 
       status: newStatus,
-      project: task.project // сохраняем текущий проект
+      project: task.project
     };
 
     this.api.updateTask(task.id, updatedData).subscribe(() => {

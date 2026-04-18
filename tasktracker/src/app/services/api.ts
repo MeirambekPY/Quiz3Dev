@@ -5,7 +5,7 @@ import { Task } from '../models/task.model';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private BASE_URL = 'http://127.0.0.1:8000/api'; // Адрес твоего Django
+  private BASE_URL = 'http://127.0.0.1:8000/api';
 
   constructor(private http: HttpClient) {}
 

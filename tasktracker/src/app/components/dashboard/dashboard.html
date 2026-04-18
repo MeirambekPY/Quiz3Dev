@@ -5,17 +5,17 @@
   </div>
 
   <div class="create-box">
-    <input [(ngModel)]="newTaskTitle" placeholder="Название задачи">
-    <input [(ngModel)]="newTaskDesc" placeholder="Описание">
+    <input [(ngModel)]="newTaskTitle" placeholder="Task name">
+    <input [(ngModel)]="newTaskDesc" placeholder="Description">
     <button class="btn-add" (click)="addTask()">Add Task</button>
   </div>
 
   <div class="filter-box">
-    <input [(ngModel)]="searchText" placeholder="Поиск по названию...">
+    <input [(ngModel)]="searchText" placeholder="Search by name...">
     <select [(ngModel)]="statusFilter">
-      <option value="all">Все статусы</option>
-      <option value="todo">В процессе</option>
-      <option value="done">Готово</option>
+      <option value="all">All status</option>
+      <option value="todo">In progress</option>
+      <option value="done">Ready</option>
     </select>
   </div>
 
@@ -37,7 +37,7 @@
         </div>
       </div>
     } @empty {
-      <p style="text-align: center; color: #999;">Задачи не найдены. Создайте первую задачу выше!</p>
+      <p style="text-align: center; color: #999;">No tasks found. Please create the first task above.!</p>
     }
   </div>
 </div>

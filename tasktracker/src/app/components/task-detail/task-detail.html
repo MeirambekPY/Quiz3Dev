@@ -1,12 +1,12 @@
 <div class="detail-container">
-  <button (click)="router.navigate(['/dashboard'])">← Назад</button>
+  <button (click)="router.navigate(['/dashboard'])">← Back</button>
   
   @if (task) {
     <h1>{{ task.title }}</h1>
-    <p><strong>Описание:</strong> {{ task.description }}</p>
-    <p><strong>Статус:</strong> {{ task.status }}</p>
-    <p><strong>ID проекта:</strong> {{ task.project }}</p>
+    <p><strong>Description:</strong> {{ task.description }}</p>
+    <p><strong>Status:</strong> {{ task.status }}</p>
+    <p><strong>ID project:</strong> {{ task.project }}</p>
   } @else {
-    <p>Загрузка...</p>
+    <p>Loading...</p>
   }
 </div>

@@ -22,7 +22,7 @@ export class LoginComponent {
         localStorage.setItem('access_token', res.access);
         this.router.navigate(['/dashboard']);
       },
-      error: () => this.errorMsg = 'Неверный логин или пароль'
+      error: () => this.errorMsg = 'Wrong login or password'
     });
   }
 }
