@@ -1,0 +1,43 @@
+<div class="dashboard-wrapper">
+  <div class="header">
+    <h1>Task Tracker</h1>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="create-box">
+    <input [(ngModel)]="newTaskTitle" placeholder="Название задачи">
+    <input [(ngModel)]="newTaskDesc" placeholder="Описание">
+    <button class="btn-add" (click)="addTask()">Add Task</button>
+  </div>
+
+  <div class="filter-box">
+    <input [(ngModel)]="searchText" placeholder="Поиск по названию...">
+    <select [(ngModel)]="statusFilter">
+      <option value="all">Все статусы</option>
+      <option value="todo">В процессе</option>
+      <option value="done">Готово</option>
+    </select>
+  </div>
+
+  <div class="task-list">
+    @for (task of filteredTasks; track task.id) {
+      <div class="task-item">
+        <div class="task-info">
+          <span class="task-title" [style.text-decoration]="task.status === 'done' ? 'line-through' : 'none'">
+            {{ task.title }}
+          </span>
+          <small>{{ task.description }}</small>
+        </div>
+        
+        <div class="actions">
+          <button (click)="updateTaskStatus(task)">
+            {{ task.status === 'done' ? 'Undo' : 'Complete' }}
+          </button>
+          <button class="btn-delete" (click)="deleteTask(task.id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p style="text-align: center; color: #999;">Задачи не найдены. Создайте первую задачу выше!</p>
+    }
+  </div>
+</div>

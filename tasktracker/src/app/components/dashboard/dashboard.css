@@ -1,0 +1,65 @@
+.dashboard-wrapper {
+  max-width: 700px;
+  margin: 50px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+h1 { margin: 0; font-size: 24px; color: #1a1a1a; }
+
+.create-box, .filter-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input:focus { border-color: #3b82f6; }
+
+button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+/* Кнопка Logout */
+.btn-logout { background: #f1f5f9; color: #64748b; }
+.btn-logout:hover { background: #e2e8f0; }
+
+/* Кнопка Add Task */
+.btn-add { background: #3b82f6; color: white; }
+.btn-add:hover { background: #2563eb; }
+
+/* Список задач */
+.task-item {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #f1f5f9;
+}
+
+.task-title { font-weight: 600; }

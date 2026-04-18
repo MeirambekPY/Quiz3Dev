@@ -1,0 +1,13 @@
+<div class="login-container">
+  <div class="login-card"> <h2>Вход в TaskTracker</h2>
+    
+    @if (errorMsg) { 
+      <p class="error">{{ errorMsg }}</p> 
+    }
+    
+    <input [(ngModel)]="loginData.username" placeholder="Логин">
+    <input [(ngModel)]="loginData.password" type="password" placeholder="Пароль">
+    
+    <button (click)="onLogin()">Войти</button>
+  </div>
+</div>
